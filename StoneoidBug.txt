@@ -1,0 +1,36 @@
+// StoneoidBug
+// made by Gigane OutSpace.
+// pet frames
+var Petfrm1 = ascii
+##_
+#(o)
+/#|#\
+asciiend
+var Petfrm2 = ascii
+##_
+#(o)
+(#^#)
+asciiend
+var Petfrm3 = ascii
+##_
+#(o)
+<#T#>
+asciiend
+var petcolor = #DEDEDE
+var interval = 3.5
+var totalframe = 3
+var total_time = totalframe * interval
+
+// main function
+func MainStoneoid()
+  ?time % total_time < interval
+    >o-14,1,@petcolor@,@Petfrm1@
+  :?time % total_time < interval * 2
+    >o-14,1,@petcolor@,@Petfrm2@
+  :?time % total_time < interval * 3
+    >o-14,1,@petcolor@,@Petfrm3@
+  ?!ai.walking
+    >o-14,1,@petcolor@,@Petfrm1@
+
+// executing
+MainStoneoid()
